@@ -1,0 +1,23 @@
+﻿@model EmployeeManagerApp.Models.Equipment
+@{
+    ViewData["Title"] = "Delete Equipment";
+}
+
+<h1 class="h3 mb-3">Delete Equipment</h1>
+
+<div class="alert alert-warning">Are you sure you want to delete this item?</div>
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.ItemName)</dt>
+    <dd class="col-sm-9">@Model.ItemName</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Category)</dt>
+    <dd class="col-sm-9">@Model.Category</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Price)</dt>
+    <dd class="col-sm-9">@Model.Price.ToString("N2")</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>
